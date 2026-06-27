@@ -50,7 +50,7 @@ const DEMO_USERS: Record<string, { user: User; password: string }> = {
   },
 };
 
-export const useAuthStore = create<AuthStore>(
+export const useAuthStore = create<AuthStore>()(
   persist(
     (set) => ({
       user: null,
