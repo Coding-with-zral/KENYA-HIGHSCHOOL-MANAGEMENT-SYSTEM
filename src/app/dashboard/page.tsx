@@ -24,9 +24,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     setMounted(true);
-    if (!user) {
-      router.push('/login');
-    }
+    if (!user) router.push('/login');
   }, [user, router]);
 
   if (!mounted || !user) {
@@ -40,23 +38,27 @@ export default function DashboardPage() {
     );
   }
 
+  // Role-based tab restrictions — students can only see dashboard
+  const isStudent = user.role === 'student';
+
   return (
     <div className="min-h-screen bg-slate-100">
       <DashboardHeader />
-      
-      <main className="p-6 space-y-8 max-w-7xl mx-auto">
-        <NavigationTabs activeTab={activeTab} setActiveTab={setActiveTab} />
-        
-        {activeTab === 'dashboard' && <DashboardSection />}
-        {activeTab === 'students' && <StudentsSection />}
-        {activeTab === 'teachers' && <TeachersSection />}
-        {activeTab === 'finance' && <FinanceSection />}
-        {activeTab === 'attendance' && <AttendanceSection />}
-        {activeTab === 'exams' && <ExamsSection />}
-        {activeTab === 'library' && <LibrarySection />}
-        {activeTab === 'hostel' && <HostelSection />}
-        {activeTab === 'transport' && <TransportSection />}
-        {activeTab === 'settings' && <SettingsSection />}
+      <main className="p-4 md:p-6 space-y-6 max-w-7xl mx-auto">
+        {!isStudent && (
+          <NavigationTabs activeTab={activeTab} setActiveTab={setActiveTab} />
+        )}
+
+        {(activeTab === 'dashboard' || isStudent) && <DashboardSection setActiveTab={setActiveTab} />}
+        {activeTab === 'students' && !isStudent && <StudentsSection />}
+        {activeTab === 'teachers' && !isStudent && <TeachersSection />}
+        {activeTab === 'finance' && !isStudent && <FinanceSection />}
+        {activeTab === 'attendance' && !isStudent && <AttendanceSection />}
+        {activeTab === 'exams' && !isStudent && <ExamsSection />}
+        {activeTab === 'library' && !isStudent && <LibrarySection />}
+        {activeTab === 'hostel' && !isStudent && <HostelSection />}
+        {activeTab === 'transport' && !isStudent && <TransportSection />}
+        {activeTab === 'settings' && !isStudent && <SettingsSection />}
       </main>
     </div>
   );
