@@ -1,25 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
+import { useSchoolStore } from '@/store/schoolStore';
 
 const DEMO_ACCOUNTS = [
   { role: 'Admin', email: 'admin@school.ke', icon: '👨‍💼' },
   { role: 'Principal', email: 'principal@school.ke', icon: '🎓' },
   { role: 'Teacher', email: 'teacher@school.ke', icon: '👨‍🏫' },
-  { role: 'Teacher 2', email: 'teacher2@school.ke', icon: '👩‍🏫' },
   { role: 'Student', email: 'student@school.ke', icon: '👨‍🎓' },
+  { role: 'Parent', email: 'parent@school.ke', icon: '👨‍👩‍👧' },
   { role: 'Accountant', email: 'accountant@school.ke', icon: '💼' },
 ];
 
 export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuthStore();
+  const { schoolProfile } = useSchoolStore();
+  const [mounted, setMounted] = useState(false);
   const [email, setEmail] = useState('admin@school.ke');
   const [password, setPassword] = useState('password123');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,11 +57,11 @@ export default function LoginPage() {
         <div className="text-center mb-6">
           <div className="inline-block bg-white bg-opacity-20 backdrop-blur-lg rounded-full p-4 mb-4">
             <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-              <span className="text-2xl font-bold text-indigo-700">📚</span>
+              <span className="text-2xl font-bold text-indigo-700">{mounted ? schoolProfile.logoEmoji : '📚'}</span>
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-white mb-1">Kenya School</h1>
-          <p className="text-indigo-100">Management System</p>
+          <h1 className="text-3xl font-bold text-white mb-1">{mounted ? schoolProfile.name : 'Kenya CBC School'}</h1>
+          <p className="text-indigo-100 text-sm">Junior School (G7–9) & Senior School (G10–12)</p>
         </div>
 
         {/* Login Card */}

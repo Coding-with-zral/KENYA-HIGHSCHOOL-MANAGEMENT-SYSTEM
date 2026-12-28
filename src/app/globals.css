@@ -2,11 +2,160 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-slate-100 text-slate-900 transition-colors duration-200;
+  }
+  html.dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+}
+
+/* Global dark mode harmony for existing dashboard cards, tables, and form controls */
+html.dark .bg-white {
+  background-color: #0f172a;
+}
+html.dark .bg-white\/80,
+html.dark .bg-white\/95 {
+  background-color: rgba(15, 23, 42, 0.92);
+}
+html.dark .bg-slate-50 {
+  background-color: #1e293b;
+}
+html.dark .bg-slate-100 {
+  background-color: #0b1120;
+}
+html.dark .bg-slate-200 {
+  background-color: #334155;
+}
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/60 {
+  background-color: rgba(49, 46, 129, 0.25);
+}
+html.dark .bg-teal-50,
+html.dark .bg-teal-50\/60 {
+  background-color: rgba(19, 78, 74, 0.28);
+}
+html.dark .bg-blue-50 {
+  background-color: rgba(30, 58, 138, 0.25);
+}
+html.dark .bg-green-50 {
+  background-color: rgba(20, 83, 45, 0.25);
+}
+html.dark .bg-red-50 {
+  background-color: rgba(127, 29, 29, 0.25);
+}
+html.dark .bg-yellow-50 {
+  background-color: rgba(113, 63, 18, 0.25);
+}
+html.dark .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.25);
+}
+html.dark .bg-amber-50 {
+  background-color: rgba(120, 53, 15, 0.25);
+}
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+  border-color: #334155;
+}
+html.dark .border-indigo-100,
+html.dark .border-indigo-200 {
+  border-color: rgba(99, 102, 241, 0.35);
+}
+html.dark .border-teal-100,
+html.dark .border-teal-200 {
+  border-color: rgba(45, 212, 191, 0.3);
+}
+html.dark .border-blue-200 {
+  border-color: rgba(96, 165, 250, 0.3);
+}
+html.dark .border-green-200 {
+  border-color: rgba(74, 222, 128, 0.3);
+}
+html.dark .border-red-200 {
+  border-color: rgba(248, 113, 113, 0.3);
+}
+html.dark .border-yellow-200 {
+  border-color: rgba(250, 204, 21, 0.3);
+}
+html.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.3);
+}
+html.dark .border-amber-200 {
+  border-color: rgba(251, 191, 36, 0.3);
+}
+html.dark .text-slate-900 {
+  color: #f8fafc;
+}
+html.dark .text-slate-800 {
+  color: #f1f5f9;
+}
+html.dark .text-slate-700 {
+  color: #e2e8f0;
+}
+html.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+html.dark .text-slate-500 {
+  color: #94a3b8;
+}
+html.dark .text-slate-400 {
+  color: #64748b;
+}
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}
+html.dark tr:hover {
+  background-color: rgba(30, 41, 59, 0.7);
+}
+
 @layer utilities {
   .animation-delay-2000 {
     animation-delay: 2s;
   }
   .animation-delay-4000 {
     animation-delay: 4s;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+  .print-area * {
+    color: inherit;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }

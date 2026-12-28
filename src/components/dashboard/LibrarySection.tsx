@@ -13,8 +13,16 @@ export default function LibrarySection() {
   const [dueDate, setDueDate] = useState('');
   const [search, setSearch] = useState('');
   const [filterAvail, setFilterAvail] = useState('All');
+  const [filterLevel, setFilterLevel] = useState('All');
   const [toast, setToast] = useState('');
-  const [newBook, setNewBook] = useState({ title: '', author: '', isbn: '', subject: '', available: true });
+  const [newBook, setNewBook] = useState({
+    title: '',
+    author: '',
+    isbn: '',
+    subject: '',
+    schoolLevel: 'Both' as 'Junior School' | 'Senior School' | 'Both',
+    available: true,
+  });
 
   const canEdit = user?.role === 'admin' || user?.role === 'librarian' || user?.role === 'teacher';
 
@@ -26,7 +34,8 @@ export default function LibrarySection() {
       b.author.toLowerCase().includes(search.toLowerCase()) ||
       b.subject.toLowerCase().includes(search.toLowerCase());
     const matchAvail = filterAvail === 'All' || (filterAvail === 'Available' ? b.available : !b.available);
-    return matchSearch && matchAvail;
+    const matchLevel = filterLevel === 'All' || b.schoolLevel === 'Both' || b.schoolLevel === filterLevel;
+    return matchSearch && matchAvail && matchLevel;
   });
 
   const available = books.filter((b) => b.available).length;
@@ -52,7 +61,7 @@ export default function LibrarySection() {
     e.preventDefault();
     addBook({ ...newBook, available: true });
     showToast(`✅ "${newBook.title}" added to library`);
-    setNewBook({ title: '', author: '', isbn: '', subject: '', available: true });
+    setNewBook({ title: '', author: '', isbn: '', subject: '', schoolLevel: 'Both', available: true });
     setShowAddBook(false);
   };
 
@@ -89,6 +98,11 @@ export default function LibrarySection() {
               onChange={(e) => setSearch(e.target.value)}
               className="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
+            <select value={filterLevel} onChange={(e) => setFilterLevel(e.target.value)} className="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="All">All Levels</option>
+              <option value="Junior School">Junior School (G7–9)</option>
+              <option value="Senior School">Senior School (G10–12)</option>
+            </select>
             <select value={filterAvail} onChange={(e) => setFilterAvail(e.target.value)} className="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="All">All Books</option>
               <option value="Available">Available</option>
@@ -108,7 +122,8 @@ export default function LibrarySection() {
               <tr>
                 <th className="text-left p-3 font-semibold text-slate-700">Title</th>
                 <th className="text-left p-3 font-semibold text-slate-700">Author</th>
-                <th className="text-left p-3 font-semibold text-slate-700">Subject</th>
+                <th className="text-left p-3 font-semibold text-slate-700">Learning Area</th>
+                <th className="text-left p-3 font-semibold text-slate-700">Level</th>
                 <th className="text-left p-3 font-semibold text-slate-700">Status</th>
                 <th className="text-left p-3 font-semibold text-slate-700">Due Date</th>
                 {canEdit && <th className="text-left p-3 font-semibold text-slate-700">Action</th>}
@@ -116,12 +131,21 @@ export default function LibrarySection() {
             </thead>
             <tbody>
               {filtered.length === 0 ? (
-                <tr><td colSpan={6} className="p-6 text-center text-slate-500">No books found.</td></tr>
+                <tr><td colSpan={7} className="p-6 text-center text-slate-500">No books found.</td></tr>
               ) : filtered.map((b) => (
                 <tr key={b.id} className="border-t border-slate-100 hover:bg-slate-50">
                   <td className="p-3 font-medium text-slate-900">{b.title}</td>
                   <td className="p-3 text-slate-600">{b.author}</td>
                   <td className="p-3 text-slate-600">{b.subject}</td>
+                  <td className="p-3">
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
+                      b.schoolLevel === 'Junior School' ? 'bg-teal-100 text-teal-700' :
+                      b.schoolLevel === 'Senior School' ? 'bg-indigo-100 text-indigo-700' :
+                      'bg-slate-100 text-slate-700'
+                    }`}>
+                      {b.schoolLevel === 'Junior School' ? 'JSS' : b.schoolLevel === 'Senior School' ? 'SSS' : 'JSS & SSS'}
+                    </span>
+                  </td>
                   <td className="p-3">
                     {b.available ? (
                       <span className="px-2 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Available</span>
@@ -162,7 +186,7 @@ export default function LibrarySection() {
                 <label className="block text-sm font-semibold text-slate-700 mb-1">Borrower</label>
                 <select required value={borrowStudent} onChange={(e) => setBorrowStudent(e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
                   <option value="">Select student...</option>
-                  {students.map((s) => <option key={s.id} value={s.name}>{s.name} ({s.form})</option>)}
+                  {students.map((s) => <option key={s.id} value={s.name}>{s.name} ({s.grade})</option>)}
                 </select>
               </div>
               <div>
@@ -187,7 +211,12 @@ export default function LibrarySection() {
               <input required placeholder="Book Title *" value={newBook.title} onChange={(e) => setNewBook({ ...newBook, title: e.target.value })} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               <input required placeholder="Author *" value={newBook.author} onChange={(e) => setNewBook({ ...newBook, author: e.target.value })} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               <input placeholder="ISBN" value={newBook.isbn} onChange={(e) => setNewBook({ ...newBook, isbn: e.target.value })} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <input required placeholder="Subject *" value={newBook.subject} onChange={(e) => setNewBook({ ...newBook, subject: e.target.value })} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input required placeholder="Learning Area / Subject *" value={newBook.subject} onChange={(e) => setNewBook({ ...newBook, subject: e.target.value })} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <select value={newBook.schoolLevel} onChange={(e) => setNewBook({ ...newBook, schoolLevel: e.target.value as 'Junior School' | 'Senior School' | 'Both' })} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Both">Both JSS & SSS</option>
+                <option value="Junior School">Junior School (G7–9)</option>
+                <option value="Senior School">Senior School (G10–12)</option>
+              </select>
               <div className="flex gap-3 pt-2">
                 <button type="submit" className="flex-1 bg-indigo-700 text-white py-2 rounded-xl font-bold hover:bg-indigo-800 transition">Add Book</button>
                 <button type="button" onClick={() => setShowAddBook(false)} className="flex-1 bg-slate-100 text-slate-700 py-2 rounded-xl font-bold hover:bg-slate-200 transition">Cancel</button>

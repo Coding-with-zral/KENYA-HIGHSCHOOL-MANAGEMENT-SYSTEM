@@ -163,7 +163,7 @@ export default function HostelSection() {
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-1">Student *</label>
                 <select required value={assignForm.studentId} onChange={(e) => setAssignForm({ ...assignForm, studentId: e.target.value })} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  {students.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.form})</option>)}
+                  {students.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.grade} — {s.level === 'Junior School' ? 'JSS' : 'SSS'})</option>)}
                 </select>
               </div>
               <div className="grid grid-cols-2 gap-4">
