@@ -67,7 +67,9 @@ export default function LoginPage() {
         {/* Login Card */}
         <div className="bg-white bg-opacity-95 backdrop-blur-lg rounded-3xl shadow-2xl p-8">
           <h2 className="text-2xl font-bold text-slate-900 mb-1">Welcome Back</h2>
-          <p className="text-slate-600 mb-5">Sign in to access your dashboard</p>
+          <p className="text-slate-600 mb-5">Explore the sample school dashboard</p>
+
+          <p role="note" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Demo only. Use sample accounts and fictional data. Do not enter real student, staff, or financial information.</p>
 
           {error && (
             <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">{error}</div>
@@ -123,7 +125,7 @@ export default function LoginPage() {
             </div>
           </div>
         </div>
-        <p className="text-center text-white text-xs mt-4 opacity-75">🔒 Secure login with end-to-end encryption</p>
+        <p className="text-center text-white text-xs mt-4 opacity-75">Demo only • Local browser data • No production authentication</p>
       </div>
     </div>
   );

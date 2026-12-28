@@ -56,6 +56,7 @@ export default function DashboardPage() {
           subtitle="Private CBC Progress, Report Cards, Fees & Timetable"
         />
         <main className="p-4 md:p-6 max-w-7xl mx-auto">
+          <p role="note" className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Demo only • Sample data and browser-local changes. Do not enter real student, staff, or financial information.</p>
           <StudentParentPortal />
         </main>
       </div>
@@ -78,6 +79,7 @@ export default function DashboardPage() {
         />
 
         <main className="p-4 md:p-6 space-y-6 max-w-7xl w-full mx-auto">
+          <p role="note" className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Demo only • Sample data and browser-local changes. Do not enter real student, staff, or financial information.</p>
           {activeTab === 'dashboard' && <DashboardSection setActiveTab={setActiveTab} />}
           {activeTab === 'curriculum' && <CurriculumSection />}
           {activeTab === 'students' && <StudentsSection />}
